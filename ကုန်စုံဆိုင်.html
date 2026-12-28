@@ -1,0 +1,343 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ရွှေမန်း ကုန်စုံဆိုင် - Shwe Mann Grocery Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        myanmar: ['"Noto Sans Myanmar"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1b5e20',
+                            light: '#2e7d32',
+                            dark: '#144318',
+                        },
+                        cream: '#faf9f6',
+                        accent: {
+                            DEFAULT: '#f59e0b',
+                            hover: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            background-color: #faf9f6;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        /* Line height adjustment for Burmese script readability */
+        .mm-leading {
+            line-height: 1.8 !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Store Logo & Name -->
+                <a href="#home" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🛒
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-primary leading-tight">ရွှေမန်း ကုန်စုံဆိုင်</h1>
+                        <p class="text-[11px] text-gray-500 hidden sm:block">လတ်ဆတ်၊ ယုံကြည်စိတ်ချရသော မန္တလေးမြို့၏ ဈေးဆိုင်</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+                    <a href="#home" class="hover:text-primary transition-colors">ပင်မ</a>
+                    <a href="#products" class="hover:text-primary transition-colors">ကုန်ပစ္စည်းများ</a>
+                    <a href="#special-offers" class="hover:text-primary transition-colors flex items-center gap-1">
+                        အထူးလျှော့ဈေး
+                        <span class="bg-accent/20 text-accent-hover text-[10px] px-1.5 py-0.5 rounded-full font-bold">HOT</span>
+                    </a>
+                    <a href="#contact" class="hover:text-primary transition-colors">ဆက်သွယ်ရန်</a>
+                </nav>
+
+                <!-- Search Bar & Cart Button -->
+                <div class="flex items-center gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+                    <!-- Live Search Input -->
+                    <div class="relative flex-1 max-w-xs hidden sm:block">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="ကုန်ပစ္စည်း ရှာဖွေရန်..." 
+                            class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-100 border border-transparent rounded-full focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                        >
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Cart Toggle Button -->
+                    <button 
+                        onclick="toggleCart()"
+                        class="relative flex items-center gap-2 bg-primary hover:bg-primary-light text-white px-4 py-2.5 rounded-full font-medium text-sm shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0"
+                        aria-label="ဈေးဝယ်ခြင်းတောင်း ဖွင့်ရန်"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">ခြင်းတောင်း</span>
+                        <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-accent text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow border-2 border-white">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 sm:hidden">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        placeholder="ကုန်ပစ္စည်း ရှာဖွေရန်..." 
+                        class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-100 border border-transparent rounded-full focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    >
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-primary via-primary-light to-[#388e3c] text-white">
+        <!-- Decorative Background Circles -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-accent/20 blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="text-center lg:text-left space-y-6">
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-amber-300 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-white/20">
+                        ✨ မန္တလေးမြို့တွင်း ၂၀,၀၀၀ ကျပ်နှင့်အထက် အခမဲ့ပို့ဆောင်ပေးသည်
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mm-leading">
+                        လတ်ဆတ်ပြီး အရည်အသွေးမြင့်<br>
+                        <span class="text-amber-300">နေ့စဉ်သုံး ကုန်စုံပစ္စည်းများ</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-green-50/90 max-w-xl mx-auto lg:mx-0 mm-leading">
+                        ရွှေမန်း ကုန်စုံဆိုင်မှ ဆန်၊ ဆီ၊ ပဲ၊ အဖျော်ယမကာနှင့် အိမ်သုံးပစ္စည်းမျိုးစုံကို ဈေးနှုန်းချိုသာစွာဖြင့် မန္တလေးမြို့အနှံ့ အိမ်တိုင်ရာရောက် လျင်မြန်စွာ ပို့ဆောင်ပေးနေပါပြီ။
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 text-base">
+                            <span>ဈေးဝယ်မည်</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#special-offers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full border border-white/30 backdrop-blur-sm transition-all text-base">
+                            အထူးလျှော့ဈေးကြည့်ရန်
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Illustration Card -->
+                <div class="hidden lg:flex justify-center">
+                    <div class="relative bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl shadow-2xl max-w-md w-full">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform -rotate-3 hover:rotate-0 transition-transform">
+                                <div class="text-4xl mb-2">🌾</div>
+                                <div class="text-xs font-bold">ရွှေဘိုပေါ်ဆန်း</div>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform translate-y-4 hover:translate-y-2 transition-transform">
+                                <div class="text-4xl mb-2">🫙</div>
+                                <div class="text-xs font-bold">ပဲဆီစစ်စစ်</div>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform rotate-3 hover:rotate-0 transition-transform">
+                                <div class="text-4xl mb-2">☕</div>
+                                <div class="text-xs font-bold">ကော်ဖီမစ်</div>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform rotate-2 hover:rotate-0 transition-transform mt-2">
+                                <div class="text-4xl mb-2">🍜</div>
+                                <div class="text-xs font-bold">ခေါက်ဆွဲခြောက်</div>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform translate-y-6 hover:translate-y-4 transition-transform mt-2">
+                                <div class="text-4xl mb-2">🥜</div>
+                                <div class="text-xs font-bold">ကုလားပဲ</div>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm transform -rotate-2 hover:rotate-0 transition-transform mt-2">
+                                <div class="text-4xl mb-2">🧼</div>
+                                <div class="text-xs font-bold">ဆပ်ပြာရည်</div>
+                            </div>
+                        </div>
+                        <div class="mt-10 bg-accent text-white text-center py-3 rounded-xl font-bold shadow-md text-sm">
+                            🚀 ၁ နာရီအတွင်း အမြန်ပို့ဆောင်မှု
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Trust Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 flex items-center gap-4 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-green-100 text-primary flex items-center justify-center text-2xl shrink-0">
+                    🛵
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm sm:text-base">အမြန်ပို့ဆောင်ပေးခြင်း</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">မန္တလေးမြို့တွင်း အိမ်တိုင်ရာရောက် လျင်မြန်စွာ ပို့ပေးသည်</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 flex items-center gap-4 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-accent-hover flex items-center justify-center text-2xl shrink-0">
+                    ✅
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm sm:text-base">လတ်ဆတ်မှုအာမခံ</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">အရည်အသွေးမြင့်ပြီး သက်တမ်းလွန်မှုမရှိသော ပစ္စည်းများသာ</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 flex items-center gap-4 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0">
+                    💵
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm sm:text-base">ပစ္စည်းရောက် ငွေချေစနစ်</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">ပစ္စည်းလက်ခံရရှိမှ ငွေရှင်းနိုင်သည် (Cash on Delivery)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">ကုန်ပစ္စည်းများ ရွေးချယ်ရန်</h2>
+                <p class="text-sm sm:text-base text-gray-500 mt-1">သင်လိုအပ်သော အမျိုးအစားကို ရွေးချယ်ပြီး ခြင်းတောင်းထဲ ထည့်လိုက်ပါ</p>
+            </div>
+            <div id="productCountText" class="text-sm font-medium text-primary bg-green-50 px-4 py-1.5 rounded-full self-start md:self-auto">
+                စုစုပေါင်း ပစ္စည်း ၁၂ မျိုး
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 no-scrollbar">
+            <!-- Buttons injected by JS -->
+        </div>
+
+        <!-- Special Offers Banner Anchor -->
+        <div id="special-offers" class="mb-8 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-3xl">🎉</span>
+                <div>
+                    <h3 class="font-bold text-amber-900 text-sm sm:text-base">ယနေ့ အထူးလျှော့ဈေး ပစ္စည်းများ</h3>
+                    <p class="text-xs sm:text-sm text-amber-800/80">လျှော့ဈေးတံဆိပ်ပါသော ပစ္စည်းများကို အထူးသက်သာသောဈေးဖြင့် ရယူလိုက်ပါ</p>
+                </div>
+            </div>
+            <button onclick="filterDiscountOnly()" class="bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-sm transition-colors shrink-0">
+                လျှော့ဈေးပစ္စည်းများသာ ကြည့်မည်
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Products injected by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm mt-6">
+            <div class="text-5xl mb-4">🔍</div>
+            <h3 class="text-lg font-bold text-gray-800">ရှာဖွေသော ကုန်ပစ္စည်း မတွေ့ပါ</h3>
+            <p class="text-sm text-gray-500 mt-1 mb-5">ကျေးဇူးပြု၍ အခြားနာမည်ဖြင့် ရှာဖွေကြည့်ပါ သို့မဟုတ် အားလုံးကို ပြန်ကြည့်ပါ။</p>
+            <button onclick="resetFilters()" class="bg-primary text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-primary-light transition-colors">
+                ကုန်ပစ္စည်းအားလုံး ပြန်ပြမည်
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-primary-dark text-green-50 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <!-- Store Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl">🛒</div>
+                        <h3 class="text-xl font-bold text-white">ရွှေမန်း ကုန်စုံဆိုင်</h3>
+                    </div>
+                    <p class="text-sm text-green-100/80 mm-leading">
+                        နေ့စဉ်လိုအပ်သော မီးဖိုချောင်သုံး ကုန်စုံပစ္စည်းများကို တစ်နေရာတည်းတွင် အဆင်ပြေလွယ်ကူစွာ မှာယူနိုင်ပါသည်။
+                    </p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-amber-300">ဆက်သွယ်ရန် လိပ်စာ</h4>
+                    <ul class="space-y-2 text-sm text-green-100/90">
+                        <li class="flex items-start gap-2">
+                            <span>📍</span>
+                            <span>မဟာအောင်မြေမြို့နယ်၊ မန္တလေးမြို့</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>📞</span>
+                            <span>၀၉-၄၀၂၅၆၇၈၉၀၊ ၀၉-၇၉၁၂၃၄၅၆၇</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Opening Hours -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-amber-300">ဆိုင်ဖွင့်ချိန်</h4>
+                    <ul class="space-y-2 text-sm text-green-100/90">
+                        <li class="flex items-center justify-between max-w-xs">
+                            <span>နေ့စဉ် (တနင်္လာ - တနင်္ဂနွေ)</span>
+                            <span class="font-semibold text-white">နံနက် ၇:၀၀ - ည ၈:၀၀</span>
+                        </li>
+                        <li class="text-xs text-green-200/70 pt-1">
+                            * အော်ဒါပို့ဆောင်မှုကို နံနက် ၈:၀၀ မှ ည ၇:၀၀ အထိ ဆောင်ရွက်ပေးပါသည်။
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs sm:text-sm text-green-200/70">
+                © ၂၀၂၆ ရွှေမန်း ကုန်စုံဆိုင် (Shwe Mann Grocery Store). မူပိုင်ခွင့်များအားလုံး သိမ်းဆည်းထားသည်။
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sliding Shopping Cart Drawer Bac
